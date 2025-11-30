@@ -1,0 +1,118 @@
+/* ================================
+   FONDO GENERAL (IMAGEN + BLUR)
+================================*/
+.root {
+    -fx-background-image: url("../images/car.jpg");   /* tu imagen */
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+
+    /* Glass blur */
+    -fx-backdrop-filter: blur(18px);
+}
+
+/* ================================
+   HEADER (Glass + Neon)
+================================*/
+.header {
+    -fx-padding: 15;
+    -fx-background-color: rgba(0, 0, 0, 0.99);
+    -fx-background-radius: 0 0 15 15;
+    -fx-effect: dropshadow(gaussian, rgb(255, 255, 255), 18, 0.5, 0, 0);
+    -fx-border-color: rgb(255, 255, 255);
+    -fx-border-width: 0 0 2 0;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.86), 16, 0.6, 0, 0);
+}
+
+/* ================================
+   BOTONES DEL MENÚ (Neon)
+================================*/
+.menu-button {
+    -fx-background-color: rgb(255, 255, 255);
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 15;
+    -fx-padding: 12 20;
+
+    -fx-border-color: rgba(0, 0, 0, 0.98);
+    -fx-border-width: 2;
+    -fx-border-radius: 15;
+
+    -fx-effect: dropshadow(gaussian, rgb(255, 255, 255), 16, 0.5, 0, 0);
+}
+
+.menu-button:hover {
+    -fx-background-color: rgb(255, 255, 255);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* ================================
+   BOTÓN ROJO (Cerrar Sesión)
+================================*/
+.btn-danger {
+    -fx-background-color: rgba(0, 0, 0, 0.6);
+    -fx-text-fill: white;
+    -fx-background-radius: 15;
+    -fx-padding: 10 18;
+
+    -fx-border-color: rgb(252, 249, 249);
+    -fx-border-width: 2;
+    -fx-border-radius: 15;
+
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.98), 18, 0.5, 0, 0);
+}
+
+.btn-danger:hover {
+    -fx-background-color: rgb(255, 255, 255);
+}
+
+/* ================================
+   TARJETAS / GLASS CONTAINERS
+================================*/
+.main-container {
+    -fx-background-color: rgb(255, 255, 255);
+    -fx-background-radius: 20;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.3), 24, 0.6, 0, 0);
+}
+
+/* ================================
+   TABLA GLASS + NEÓN
+================================*/
+.table-view {
+    -fx-background-color: rgba(0,0,0,0.35);
+    -fx-border-color: rgba(0, 0, 0, 0.61);
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.83), 18, 0.5, 0, 0);
+}
+
+.table-row-cell,
+.table-view .column-header {
+    -fx-background-color: rgb(255, 255, 255);
+    -fx-text-fill: rgba(0, 0, 0, 0.98);
+}
+
+.table-row-cell:selected {
+    -fx-background-color: rgb(0, 7, 9);
+}
+
+/* ================================
+   FOOTER
+================================*/
+.footer {
+    -fx-padding: 10;
+    -fx-background-color: rgba(0, 0, 0, 0.92);
+    -fx-background-radius: 15 15 0 0;
+    -fx-text-fill: white;
+}

@@ -1,0 +1,20 @@
+<component name="libraryTable">
+  <library name="commons-collections4-4.4">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/commons-collections4-4.4.jar!/" />
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/commons-compress-1.26.0.jar!/" />
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/commons-io-2.15.1.jar!/" />
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/itextpdf-5.5.13.3.jar!/" />
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/poi-5.2.5.jar!/" />
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/poi-ooxml-5.2.5.jar!/" />
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/poi-ooxml-lite-5.2.5.jar!/" />
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/xmlbeans-5.1.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/itextpdf-5.5.13.3-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/OneDrive/Escritorio/JAVAFX/itextpdf-5.5.13.3-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

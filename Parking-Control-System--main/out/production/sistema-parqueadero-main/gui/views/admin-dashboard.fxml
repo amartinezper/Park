@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controllers.AdminDashboardController"
+            stylesheets="@../css/admin-dashboard.css"
+            styleClass="root">
+
+    <!-- HEADER -->
+    <top>
+        <HBox spacing="20" alignment="CENTER_LEFT" styleClass="header">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            <children>
+                <Label fx:id="lblUsuario" text="Usuario: ADMIN" styleClass="header-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Cerrar Sesión" onAction="#handleCerrarSesion" styleClass="btn-danger"/>
+            </children>
+        </HBox>
+    </top>
+
+
+    <!-- CUERPO CON TABS -->
+    <center>
+        <TabPane styleClass="glass-pane">
+
+            <!-- ================= OPERACIONES ================= -->
+            <Tab text="Operaciones" closable="false">
+                <VBox spacing="20">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <children>
+
+                        <!-- FORMULARIO -->
+                        <GridPane hgap="15" vgap="15">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="30"/>
+                                <ColumnConstraints percentWidth="70"/>
+                            </columnConstraints>
+
+                            <children>
+                                <Label text="Placa:" textFill="white" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtPlaca" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Tipo Vehículo:" textFill="white" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbTipoVehiculo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Marca:" textFill="white" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <Label text="Propietario:" textFill="white" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtPropietario" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            </children>
+
+                        </GridPane>
+
+                        <!-- BOTONES -->
+                        <HBox spacing="20">
+                            <children>
+                                <Button text="Registrar Entrada" onAction="#handleRegistrarEntrada" styleClass="btn-primary"/>
+                                <Button text="Registrar Salida" onAction="#handleRegistrarSalida" styleClass="btn-warning"/>
+                                <Button text="Anular" onAction="#handleAnular" styleClass="btn-danger"/>
+                                <Button text="Limpiar" onAction="#handleLimpiar" styleClass="btn-secondary"/>
+                                <Button text="Cargar Foto" onAction="#handleCargarFoto" styleClass="btn-primary"/>
+                            </children>
+                        </HBox>
+
+                        <Label fx:id="lblMensaje" styleClass="message-label"/>
+
+                        <!-- TABLA VEHÍCULOS DENTRO -->
+                        <TableView fx:id="tableVehiculosDentro" prefHeight="300">
+                            <columns>
+                                <TableColumn fx:id="colPlaca" text="Placa" prefWidth="100"/>
+                                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                                <TableColumn fx:id="colMarca" text="Marca" prefWidth="120"/>
+                                <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="150"/>
+                                <TableColumn fx:id="colHoraEntrada" text="Entrada" prefWidth="160"/>
+                                <TableColumn fx:id="colTiempoTranscurrido" text="Tiempo" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+
+                    </children>
+                </VBox>
+            </Tab>
+
+
+            <!-- ================= ESTADÍSTICAS ================= -->
+            <Tab text="Estadísticas" closable="false">
+                <VBox spacing="20">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <children>
+
+                        <GridPane hgap="25" vgap="20">
+
+                            <children>
+                                <Label text="Ocupación Actual:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblOcupacionActual" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Porcentaje Ocupación:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblPorcentajeOcupacion" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Ingresos Totales:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblIngresosTotales" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <Label text="Ingresos Hoy:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblIngresosHoy" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                <Label text="Total Vehículos:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblTotalVehiculos" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                <Label text="Promedio Permanencia:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblPromedioPermnanencia" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                            </children>
+                        </GridPane>
+
+                        <HBox spacing="20">
+                            <children>
+                                <Button text="Exportar Excel" onAction="#handleExportarExcel" styleClass="btn-primary"/>
+                                <Button text="Exportar PDF" onAction="#handleExportarPDF" styleClass="btn-warning"/>
+                                <Button text="Refrescar" onAction="#handleRefrescar" styleClass="btn-secondary"/>
+                            </children>
+                        </HBox>
+
+                    </children>
+                </VBox>
+            </Tab>
+
+
+            <!-- ================= HISTÓRICO ================= -->
+            <Tab text="Histórico" closable="false">
+                <VBox spacing="20">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <children>
+
+                        <TableView fx:id="tableHistorico" prefHeight="450">
+                            <columns>
+                                <TableColumn fx:id="colHistPlaca" text="Placa" prefWidth="100"/>
+                                <TableColumn fx:id="colHistTipo" text="Tipo" prefWidth="100"/>
+                                <TableColumn fx:id="colHistPropietario" text="Propietario" prefWidth="150"/>
+                                <TableColumn fx:id="colHistEntrada" text="Entrada" prefWidth="150"/>
+                                <TableColumn fx:id="colHistSalida" text="Salida" prefWidth="150"/>
+                                <TableColumn fx:id="colHistTiempo" text="Tiempo" prefWidth="120"/>
+                                <TableColumn fx:id="colHistCobro" text="Cobro" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+
+                    </children>
+                </VBox>
+            </Tab>
+
+
+            <!-- ================= USUARIOS ================= -->
+            <Tab text="Usuarios" closable="false">
+                <VBox spacing="20">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <children>
+
+                        <GridPane hgap="15" vgap="15">
+                            <children>
+                                <Label text="Usuario:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtNewUsername" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Contraseña:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <PasswordField fx:id="txtNewPassword" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Nombre Completo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtNewNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <Label text="Rol:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbNewRol" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            </children>
+                        </GridPane>
+
+                        <HBox spacing="20">
+                            <children>
+                                <Button text="Crear Usuario" onAction="#handleCrearUsuario" styleClass="btn-primary"/>
+                                <Button text="Cambiar Contraseña" onAction="#handleCambiarPassword" styleClass="btn-warning"/>
+                                <Button text="Activar/Desactivar" onAction="#handleToggleEstadoUsuario" styleClass="btn-danger"/>
+                            </children>
+                        </HBox>
+
+                        <Label fx:id="lblMensajeUsuarios" styleClass="message-label"/>
+
+                        <TableView fx:id="tableUsuarios" prefHeight="350">
+                            <columns>
+                                <TableColumn fx:id="colUserId" text="ID" prefWidth="80"/>
+                                <TableColumn fx:id="colUserUsername" text="Usuario" prefWidth="150"/>
+                                <TableColumn fx:id="colUserNombre" text="Nombre" prefWidth="200"/>
+                                <TableColumn fx:id="colUserRol" text="Rol" prefWidth="120"/>
+                                <TableColumn fx:id="colUserActivo" text="Activo" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+
+                    </children>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer">
+            <padding>
+                <Insets top="10" bottom="10" left="10" right="10"/>
+            </padding>
+            <children>
+                <Label text="© 2025 Parking Control System — Panel Administrador"/>
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>

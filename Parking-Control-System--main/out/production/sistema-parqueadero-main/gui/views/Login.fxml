@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controllers.LoginController"
+            stylesheets="@../css/login.css"
+            id="rootPane">
+
+    <center>
+        <VBox spacing="20" alignment="CENTER">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+
+            <!-- TÍTULO -->
+            <VBox alignment="CENTER" spacing="5" styleClass="titulo-box">
+                <Label text="🅿️ Parking Control System" styleClass="titulo-principal"/>
+                <Label text="Gestión Inteligente de Espacios" styleClass="titulo-sub"/>
+            </VBox>
+
+            <!-- FORMULARIO -->
+            <VBox spacing="15" alignment="CENTER" styleClass="form-box">
+
+                <Label text="Iniciar Sesión" styleClass="form-titulo"/>
+
+                <Separator prefWidth="300"/>
+
+                <VBox spacing="5">
+                    <Label text="Usuario:" styleClass="label-form"/>
+                    <TextField fx:id="txtUsername" promptText="Ingrese su usuario"
+                               prefWidth="300" styleClass="input-field"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Contraseña:" styleClass="label-form"/>
+                    <PasswordField fx:id="txtPassword"
+                                   promptText="Ingrese su contraseña"
+                                   prefWidth="300"
+                                   styleClass="input-field"/>
+                </VBox>
+
+                <Label fx:id="lblMensaje" text="" styleClass="mensaje-error"
+                       wrapText="true" prefWidth="300"/>
+
+                <!-- BOTONES -->
+                <HBox spacing="10" alignment="CENTER">
+                    <padding>
+                        <Insets top="10" right="0" bottom="0" left="0"/>
+                    </padding>
+
+                    <Button fx:id="btnLogin" text="Ingresar"
+                            onAction="#handleLogin"
+                            prefWidth="140" prefHeight="40"
+                            styleClass="btn-ingresar"/>
+
+                    <Button text="Salir"
+                            onAction="#handleSalir"
+                            prefWidth="140" prefHeight="40"
+                            styleClass="btn-salir"/>
+                </HBox>
+            </VBox>
+
+
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer-box">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="© 2025 Parking Control System v1.0" styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
